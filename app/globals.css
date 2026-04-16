@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --foreground: #102033;
+}
+
+html {
+  color: var(--foreground);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}

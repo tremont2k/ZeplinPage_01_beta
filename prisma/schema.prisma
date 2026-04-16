@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Topic {
+  world
+  politics
+  tech
+  business
+}
+
+enum LeaningLabel {
+  left
+  center
+  right
+  international
+  unknown
+}
+
+model Source {
+  id               String        @id @default(cuid())
+  slug             String        @unique
+  name             String
+  siteUrl          String
+  rssUrl           String
+  country          String
+  leaningLabel     LeaningLabel
+  reliabilityScore Int
+  enabled          Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  articles         Article[]
+}
+
+model Article {
+  id              String        @id @default(cuid())
+  sourceId        String
+  topic           Topic
+  title           String
+  normalizedTitle String
+  summary         String?
+  body            String?
+  url             String        @unique
+  author          String?
+  imageUrl        String?
+  publishedAt     DateTime
+  clusterKey      String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  source          Source        @relation(fields: [sourceId], references: [id])
+
+  @@index([clusterKey])
+  @@index([publishedAt])
+}
+
+model StoryCluster {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  topic          Topic
+  neutralSummary String
+  agreedFacts    Json
+  uncertainty    Json
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
