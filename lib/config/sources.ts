@@ -1,0 +1,48 @@
+import type { SourceMetadata } from '@/lib/types';
+
+export const sourceMetadata: SourceMetadata[] = [
+  {
+    slug: 'ap-news',
+    name: 'Associated Press',
+    siteUrl: 'https://apnews.com',
+    rssUrl: 'https://apnews.com/hub/ap-top-news?output=rss',
+    country: 'US',
+    leaningLabel: 'center',
+    reliabilityScore: 92,
+    enabled: true,
+    topics: ['world', 'politics', 'tech', 'business'],
+  },
+  {
+    slug: 'reuters',
+    name: 'Reuters',
+    siteUrl: 'https://www.reuters.com',
+    rssUrl: 'https://feeds.reuters.com/reuters/topNews',
+    country: 'UK',
+    leaningLabel: 'center',
+    reliabilityScore: 94,
+    enabled: true,
+    topics: ['world', 'politics', 'tech', 'business'],
+  },
+  {
+    slug: 'guardian',
+    name: 'The Guardian',
+    siteUrl: 'https://www.theguardian.com',
+    rssUrl: 'https://www.theguardian.com/world/rss',
+    country: 'UK',
+    leaningLabel: 'left',
+    reliabilityScore: 82,
+    enabled: true,
+    topics: ['world', 'politics', 'tech'],
+  },
+  {
+    slug: 'wsj',
+    name: 'The Wall Street Journal',
+    siteUrl: 'https://www.wsj.com',
+    rssUrl: 'https://feeds.a.dj.com/rss/RSSWorldNews.xml',
+    country: 'US',
+    leaningLabel: 'right',
+    reliabilityScore: 84,
+    enabled: true,
+    topics: ['world', 'politics', 'business'],
+  },
+];
